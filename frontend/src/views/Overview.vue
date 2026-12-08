@@ -65,6 +65,10 @@
           <strong>快速签到</strong>
           <span>记录当前位置巡检签到</span>
         </a>
+        <a href="/tool-transfer" class="quick-link-card" data-testid="overview-tool-transfer">
+          <strong>T7 工具转借办理</strong>
+          <span>班次签收、共管柜入柜见证与丙的再借兑现</span>
+        </a>
       </div>
     </div>
 

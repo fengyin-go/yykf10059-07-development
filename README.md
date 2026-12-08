@@ -63,6 +63,39 @@ npm run build
 | 告警推送 | `alert` | 告警推送 | 告警级别、告警内容、涉及设备 |
 | 巡检汇总 | `bundle` | 巡检汇总 | 汇总日期、覆盖区域、完成率 |
 
+## T7 工具转借办理
+
+新增独立移动友好页面 `/tool-transfer`（左侧导航“工具转借办理”，工具借还/班次交接页也有入口）。
+核心逻辑集中在：
+
+- `frontend/src/domain/tool-transfer-engine.ts`：命令校验、状态机、幂等、保管链查询、柜锁资格核验与不变量检查。
+- `frontend/src/domain/tool-transfer-scenario.ts`：题目中 T7、甲、乙、丙、库管的完整时间线剧本。
+- `frontend/src/domain/tool-transfer-store.ts`：`localStorage` 台账持久化，并把签收回写共享 `handover` 清单。
+- `frontend/src/views/ToolTransferView.vue`：手机/桌面均可操作的交接详情、控制台、柜锁说明和剧本验证面板。
+
+状态流为：`领出 → 转交在途 → 入柜 → 可再借 → 已再借`。引擎强制以下规则：
+
+- T7 在任何可兑现借出中只有一位当前保管人；转交在途或已有待兑现/已交割新借单时，不能向第三人再开可兑现借单。
+- 乙离线取得实物与数字签收分开记录；未登记实际接收时，不能把乙记为已归还人。
+- 归还重试使用同一 `commandId` 返回原回执；重复提交使用同一 `returnId` 去重，库存回补只产生一条。
+- 库管入柜见证是解除丙等待的关键现场证据；借用人签字与库管点验可异步完成，不要求三人同时在线。
+- 丙已实际交割后，乙迟到的签收只补全历史转借链，不会撤销或污染丙的凭据。
+- 旧窗口携带旧版本/旧凭据提交时返回 `STALE_STATE`/`STALE_CREDENTIAL`；可“交回原凭据”，但不会再次发走工具。
+- 再次开同一柜锁时，页面给出库管发放资格、当前保管人以及丙凭据是否仍可兑现。
+
+运行专项检查：
+
+```bash
+cd frontend
+npm run test:tool-transfer   # 17 组剧本断言 + 幂等/唯一性不变量
+npm run test:tool-view        # Vue 页面 SSR 冒烟
+npm test                      # 以上两项
+npm run build                 # vue-tsc + 生产构建
+```
+
+页面右上角“一键重放 T7 规定剧本”会重置并执行完整冲突场景，展示每一步和每条断言结果。
+手机静态入口 `/desk/index.html` 也增加了通往 `/tool-transfer` 的链接。
+
 ## 约定
 
 - 所有模块共享 `frontend/src/views/WorkbenchView.vue|tsx`，读写统一走

@@ -53,6 +53,7 @@ const navModules = [
   { label: "清洁记录", path: "/clean" },
   { label: "备件核对", path: "/spare" },
   { label: "工具借还", path: "/tool" },
+  { label: "工具转借办理", path: "/tool-transfer" },
   { label: "随手笔记", path: "/note" },
   { label: "离线草稿", path: "/draft" },
   { label: "日志复核", path: "/review" },

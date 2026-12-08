@@ -151,3 +151,30 @@ body main {
   max-width: 620px;
   padding-bottom: max(42px, env(safe-area-inset-bottom));
 }
+header .tool-transfer-link {
+  margin-left: 12px;
+  background: #166554;
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.tool-transfer-entry {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #e7f3ee;
+  border: 1px solid #9fc7b8;
+  color: #164e42;
+  font-weight: 700;
+  text-decoration: none;
+}
+@media (max-width: 520px) {
+  header .tool-transfer-link {
+    float: none;
+    display: inline-block;
+    margin: 0 0 12px;
+  }
+}

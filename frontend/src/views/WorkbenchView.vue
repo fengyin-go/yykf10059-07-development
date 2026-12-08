@@ -15,6 +15,19 @@
       </div>
     </header>
 
+    <div v-if="meta.key === 'tool' || meta.key === 'handover'" class="transfer-entry-banner" data-testid="tool-transfer-entry">
+      <div>
+        <strong>{{ meta.key === 'tool' ? 'T7 工具转借办理已上线' : 'T7 交接详情与签收回写' }}</strong>
+        <p>
+          支持甲→乙转借凭据、离线取得、共管柜入柜见证、丙再借兑现、迟到签收幂等补录与旧窗口冲突交回；
+          签收结果会回写到班次交接清单。
+        </p>
+      </div>
+      <RouterLink class="btn primary transfer-entry-link" to="/tool-transfer" data-testid="open-tool-transfer">
+        进入工具转借办理
+      </RouterLink>
+    </div>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -192,3 +205,42 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.transfer-entry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid #9fcfb8;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf3, #f0f7f2);
+}
+.transfer-entry-banner strong {
+  color: #163e32;
+  font-size: 15px;
+}
+.transfer-entry-banner p {
+  margin: 4px 0 0;
+  color: #50665e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.transfer-entry-link {
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 720px) {
+  .transfer-entry-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .transfer-entry-link {
+    justify-content: center;
+  }
+}
+</style>
